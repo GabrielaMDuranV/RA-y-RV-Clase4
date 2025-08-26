@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marcadores Personalizados - RA</title>
+  <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+  <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="ui">
+    <div>
+      <p>Contador: <span id="counter">0</span></p>
+    </div>
+    <div id="controls">
+      <button id="downloadMarker1">Descargar Marcador 1 (Robot)</button>
+      <button id="downloadMarker2">Descargar Marcador 2 (Android)</button>
+    </div>
+  </div>
+
+  <a-scene 
+    embedded 
+    arjs="sourceType: webcam; debugUIEnabled: true; detectionMode: mono_and_matrix; matrixCodeType: 3x3;" 
+    renderer="antialias: true; alpha: true;"
+    vr-mode-ui="enabled: false">
+    <a-assets>
+      <a-asset-item id="robotModel" src="img/Robot.glb"></a-asset-item>
+      <a-asset-item id="androidModel" src="img/AndroidRobot.glb"></a-asset-item>
+    </a-assets>
+    
+    <!-- Marcador 1 reconoce Robot -->
+    <a-marker id="marker1" type="pattern" url="assets/makers/marcador1.patt" emitevents="true" cursor="rayOrigin: mouse">
+      <a-entity id="robotEntity"
+                gltf-model="#robotModel"
+                scale="0.5 0.5 0.5"
+                position="0 0 0"
+                rotation="0 180 0"
+                animation="property: rotation; to: 0 540 0; loop: true; dur: 5000; easing: linear">
+      </a-entity>
+    </a-marker>
+    
+    <!-- Marcador 2 reconoce Android Robot -->
+    <a-marker id="marker2" type="pattern" url="assets/makers/marcador2.patt" emitevents="true" cursor="rayOrigin: mouse">
+      <a-entity id="androidEntity"
+                gltf-model="#androidModel"
+                scale="0.5 0.5 0.5"
+                position="0 0 0"
+                rotation="0 180 0"
+                animation="property: rotation; to: 0 540 0; loop: true; dur: 5000; easing: linear">
+      </a-entity>
+    </a-marker>
+    
+    <a-entity camera></a-entity>
+  </a-scene>
+
+  <script src="script.js"></script>
+</body>
+</html>
